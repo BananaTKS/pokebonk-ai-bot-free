@@ -42,6 +42,19 @@
 .theme-menu button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
 
 /* ---------- Pokédex Red ---------- */
+/* Sapphire (id "classic"): the original blue palette, stated explicitly so the
+   December Christmas palette doesn't replace it. */
+html[data-theme="classic"],
+html.xmas[data-theme="classic"] {
+  --bg: #0a0f1c; --surface: #111827; --surface-2: #162033; --line: #1f2a40; --line-2: #2a3754;
+  --text: #e6ebf5; --muted: #8b97ad; --faint: #5d6a82;
+  --accent: #5eb8ff; --accent-soft: rgba(94, 184, 255, 0.14);
+  --gold: #f5c84c; --gold-soft: rgba(245, 200, 76, 0.14);
+  --green: #3ddc84; --green-soft: rgba(61, 220, 132, 0.14);
+  --topbar-bg: linear-gradient(180deg, #0d1424 0%, rgba(10, 15, 28, 0.96) 100%);
+  --hero-bg: radial-gradient(120% 140% at 100% 0%, rgba(94, 184, 255, 0.16) 0%, transparent 55%), linear-gradient(160deg, #142038 0%, #101828 100%);
+  --hero-border: #22314f;
+}
 html[data-theme="red"],
 html.xmas[data-theme="red"] {
   --bg: #111113; --surface: #1b1b1f; --surface-2: #242429; --line: #2c2c33; --line-2: #3a3a44;
@@ -87,6 +100,7 @@ html[data-theme="neon"] .card,
 html[data-theme="neon"] .hero { box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35); }
 
 /* Christmas body glow follows the theme instead of the fixed red/green */
+html.xmas[data-theme="classic"] body,
 html.xmas[data-theme="red"] body,
 html.xmas[data-theme="emerald"] body,
 html.xmas[data-theme="neon"] body { background: radial-gradient(120% 60% at 50% -10%, var(--accent-soft), transparent 60%), var(--bg); background-attachment: fixed; }
