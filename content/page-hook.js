@@ -1,20 +1,32 @@
 (() => {
+  // Two PokéBonk bot extensions enabled in one browser fight over this page: the last one to
+  // load shuts the other down. Same build re-injected (extension reload) is fine; anything
+  // else is flagged on <html data-pb-dup> so each extension's bridge can warn in its panel.
+  const BUILD_TAG = "pokebonk-free";
+  const prevBuild = window.__pbMainBuild;
   if (typeof window.__pbMainCleanup === "function") {
     try {
       window.__pbMainCleanup();
     } catch {}
   }
+  try {
+    if (window.__pbMainHookInstalled && prevBuild !== BUILD_TAG) document.documentElement.setAttribute("data-pb-dup", "1");
+    else if (prevBuild === BUILD_TAG) document.documentElement.removeAttribute("data-pb-dup");
+  } catch {}
+  window.__pbMainBuild = BUILD_TAG;
   let hookDisposed = false;
   window.__pbMainHookInstalled = true;
 
-  const CHANNEL_FROM_MAIN = "POKEBONK_COMPANION_FROM_MAIN";
-  const CHANNEL_TO_MAIN = "POKEBONK_COMPANION_TO_MAIN";
+  const CHANNEL_FROM_MAIN = "POKEBONK_COMPANION_FROM_MAIN:" + BUILD_TAG;
+  const CHANNEL_TO_MAIN = "POKEBONK_COMPANION_TO_MAIN:" + BUILD_TAG;
 
   // Idioma das mensagens do motor: config.lang (switch EN / 中文 do painel). Dicionário em
   // i18n-core.js + i18n-zh.js (carregados antes deste arquivo, ver manifest.json).
   const I18N = window.__pbI18n;
   I18N.lang = I18N.resolve(null);
-  const _t = (s, ...a) => I18N.t(I18N.lang, s, a);
+  // Fill {0} {1} here too: another extension's older translator may not.
+  const _fill = (s, a) => (a.length && typeof s === "string" ? s.replace(/\{(\d+)\}/g, (m, i) => (Number(i) < a.length ? String(a[i]) : m)) : s);
+  const _t = (s, ...a) => _fill(I18N.t(I18N.lang, s, a), a);
   const _tp = (s) => I18N.tp(I18N.lang, s);
 
   // Perfis embutidos espelhados para execução autônoma no MAIN world
@@ -1616,10 +1628,10 @@
         }
 
         const label = best.offer.kind === "newMove"
-          ? _t("New Move #{0}", best.offer.id)
+          ? getMoveDef(best.offer.id)?.name || _t("New Move #{0}", best.offer.id)
           : best.offer.kind === "upMove"
             ? _t("Upgrade {0}", run.player?.moves?.[best.offer.slot]?.def?.name || _t("Move"))
-            : _t("Vitamin {0}", best.offer.vit);
+            : _t("Vitamin {0}", state.dex?.items?.[best.offer.vit]?.name || best.offer.vit);
         state.lastDecision = _t("Level-Up: {0}", label);
         state.pendingModal = null;
         cb(best.offer);
@@ -1654,7 +1666,7 @@
         const { itemKey, cb } = modal;
         // Sobrevivência: Macho Brace (+50% XP, −10% velocidade) compensa — XP rende gaiolas/Treino
         const avoid = (profile.avoidItems || []).includes(itemKey) && !(run.endless && itemKey === "macho-brace");
-        state.lastDecision = avoid ? _t("Chest: Selling {0}", itemKey) : _t("Chest: Equipping {0}", itemKey);
+        state.lastDecision = avoid ? _t("Chest: Selling {0}", state.dex?.items?.[itemKey]?.name || itemKey) : _t("Chest: Equipping {0}", state.dex?.items?.[itemKey]?.name || itemKey);
         state.pendingModal = null;
         cb(!avoid);
         return;
@@ -3523,7 +3535,7 @@
         }
       }
       if (altarsPending > 0) {
-        pending.push(_t("{0} Altar{1}", altarsPending, altarsPending > 1 ? "s" : ""));
+        pending.push(altarsPending > 1 ? _t("{0} Altars", altarsPending) : _t("1 Altar"));
       }
     }
 
@@ -3550,7 +3562,7 @@
       movesReady = (fusedCount >= 1 && powerSum >= targetPowerSum) || (maxMoveLv >= 8 && powerSum >= 21);
     }
     if (!movesReady) {
-      pending.push(_t("Moves Σ{0}/{1}", powerSum, targetPowerSum));
+      pending.push(_t("Move levels {0}/{1}", powerSum, targetPowerSum));
     }
 
     // Critério D: Recursos gratuitos (Super Balls, Snorlax, Ninhos) e Ouro p/ Baús gastos antes da luta
@@ -7520,6 +7532,10 @@
   window.addEventListener("message", onWindowMessage);
 
   window.__pbMainCleanup = () => {
+    // Shut down by another copy: flag it (a same-build reload clears the flag right after).
+    try {
+      document.documentElement.setAttribute("data-pb-dup", "1");
+    } catch {}
     hookDisposed = true;
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("message", onWindowMessage);

@@ -245,3 +245,25 @@ chrome.storage.onChanged?.addListener((changes, area) => {
 
 // ---------------- Update check (banner + Settings card) ----------------
 initUpdateUi();
+
+// Another PokéBonk bot extension is enabled in this browser: both inject into the game and
+// the last one loaded disables the other, so menus and runs stop being detected.
+async function renderDupBanner() {
+  const box = document.getElementById("dupBanner");
+  if (!box) return;
+  const { pbDuplicateAt } = await chrome.storage.local.get("pbDuplicateAt");
+  const on = Number(pbDuplicateAt) > Date.now() - 15000;
+  box.classList.toggle("hidden", !on);
+  if (on) {
+    box.replaceChildren(
+      Object.assign(document.createElement("strong"), { textContent: _t("Another PokéBonk bot extension is enabled in this browser.") }),
+      document.createTextNode(" " + _t("Turn off the other one on the extensions page, then reload the game. Two copies stop each other from working."))
+    );
+  }
+}
+renderDupBanner();
+setInterval(renderDupBanner, 5000);
+chrome.storage.onChanged.addListener((c, area) => {
+  if (area === "local" && c.pbDuplicateAt) renderDupBanner();
+});
+new MutationObserver(renderDupBanner).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

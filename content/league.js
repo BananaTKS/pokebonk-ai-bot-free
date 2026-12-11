@@ -39,7 +39,8 @@
     wilds: "Wild Valley"
   };
   // Idioma: definido pelo page-hook.js (window.__pbI18n), que roda antes deste arquivo
-  const _t = (s, ...a) => window.__pbI18n.t(window.__pbI18n.lang, s, a);
+  const _fill = (s, a) => (a.length && typeof s === "string" ? s.replace(/\{(\d+)\}/g, (m, i) => (Number(i) < a.length ? String(a[i]) : m)) : s);
+  const _t = (s, ...a) => _fill(window.__pbI18n.t(window.__pbI18n.lang, s, a), a);
   const TIER_NAMES_EN = ["Normal", "Hard", "Nightmare"];
   const tierName = (t) => (TIER_NAMES_EN[t] != null ? _t(TIER_NAMES_EN[t]) : String(t));
   // Lendário do Santuário de cada bioma

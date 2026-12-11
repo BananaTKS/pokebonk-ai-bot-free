@@ -115,6 +115,11 @@ let latestTabId = null;
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || typeof msg !== "object") return false;
 
+  if (msg.type === "PB_DUPLICATE_BOT") {
+    chrome.storage.local.set({ pbDuplicateAt: Date.now() }).catch(() => {});
+    return false;
+  }
+
   if (msg.type === "PB_TELEMETRY_FROM_PAGE") {
     latestTelemetry = msg.payload;
     if (sender.tab?.id) latestTabId = sender.tab.id;

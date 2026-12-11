@@ -2,8 +2,9 @@
   if (window.__pbBridgeInstalled) return;
   window.__pbBridgeInstalled = true;
 
-  const CHANNEL_FROM_MAIN = "POKEBONK_COMPANION_FROM_MAIN";
-  const CHANNEL_TO_MAIN = "POKEBONK_COMPANION_TO_MAIN";
+  // Must match BUILD_TAG in page-hook.js: another bot extension in the page uses other channels.
+  const CHANNEL_FROM_MAIN = "POKEBONK_COMPANION_FROM_MAIN:pokebonk-free";
+  const CHANNEL_TO_MAIN = "POKEBONK_COMPANION_TO_MAIN:pokebonk-free";
   const pendingRequests = new Map();
 
   function postToMain(command, data) {
@@ -76,6 +77,15 @@
       }).catch(() => {});
     }
   });
+
+  // Another PokéBonk bot extension in this page (flag set by page-hook.js): tell our panel.
+  setInterval(() => {
+    try {
+      if (document.documentElement.getAttribute("data-pb-dup") === "1") {
+        chrome.runtime.sendMessage({ type: "PB_DUPLICATE_BOT" }).catch(() => {});
+      }
+    } catch {}
+  }, 4000);
 
   // Repassa alterações de storage imediatamente para o motor no MAIN world
   chrome.storage.onChanged.addListener((changes, area) => {
