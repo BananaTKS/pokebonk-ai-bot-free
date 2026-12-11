@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokebonk AI Bot (Free)</title>
+  <script src="season-theme.js"></script>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="brand-icon" />
+        <div class="brand-txt">
+          <h1>PokéBonk <span class="ai">AI</span> <span class="free-tag">Free</span></h1>
+          <span id="connBadge" class="badge badge-offline">Disconnected</span>
+        </div>
+      </div>
+      <div id="langSw" class="lang-sw" role="group" aria-label="Language / 语言" data-i18n-skip>
+        <button type="button" data-lang="en-US" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh-CN" aria-pressed="false" lang="zh-CN">中文</button>
+      </div>
+    </div>
+
+    <button id="toggleAutoBtn" class="auto-btn off" role="switch" aria-checked="false" title="The AI plays the runs you start (Alt + A)">
+      <span class="ab-ic" aria-hidden="true">▶</span>
+      <span class="ab-txt">
+        <b id="toggleAutoLabel">Auto-Play</b>
+        <small id="toggleAutoSub">Off: you play yourself</small>
+      </span>
+      <span class="ab-switch" aria-hidden="true"><span class="knob"></span></span>
+    </button>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="tab-home">Overview</button>
+      <button class="tab" data-tab="tab-settings">Settings</button>
+      <button class="tab tab-pro" data-tab="tab-pro">Pro ★</button>
+    </nav>
+  </header>
+
+
+  <main class="content">
+    <!-- ========================= OVERVIEW ========================= -->
+    <section id="tab-home" class="tab-pane active">
+      <div class="hero">
+        <div class="hero-top">
+          <span id="ovMode" class="mode-chip mode-menu">Menu</span>
+          <span id="ovTimer" class="hero-timer"></span>
+        </div>
+        <div id="ovDoing" class="hero-doing">Open pokebonk.com to connect…</div>
+        <div id="ovWhy" class="hero-why"></div>
+        <div id="ovNotes" class="hero-notes"></div>
+      </div>
+
+      <div class="card mon-card">
+        <div class="mon-row">
+          <div class="mon-id">
+            <div id="ovMonName" class="mon-name">—</div>
+            <div id="ovMonWhy" class="mon-why"></div>
+          </div>
+          <div id="ovLevel" class="mon-lv">Lv —</div>
+        </div>
+        <div class="hp-line">
+          <div class="bar-track"><div id="ovHpBar" class="bar-fill hp" style="width:0%"></div></div>
+          <span id="ovHpText" class="hp-txt">—</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>Zone</span><b id="ovZone">—</b></div>
+          <div class="kpi"><span>Gold</span><b id="ovGold">—</b></div>
+          <div class="kpi"><span>Ultimate</span><b id="ovUlt">—</b></div>
+          <div class="kpi"><span id="ovExtraLbl">Map</span><b id="ovExtra">—</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Activity</h2></div>
+        <div id="ovDecision" class="decision">—</div>
+      </div>
+    </section>
+
+
+    <!-- ========================= SETTINGS ========================= -->
+    <section id="tab-settings" class="tab-pane">
+      <div class="card">
+        <div class="card-head"><h2>Auto-Play</h2></div>
+        <p class="help-txt">Start a run in the game yourself. While Auto-Play is on, the AI controls your Pokémon: it moves, fights, picks level-up rewards and buys chests. Hold an arrow key to take over; it resumes when you let go. Shortcut: Alt + A.</p>
+        <p class="help-txt">Your Pokémon is detected automatically and played with its built-in profile.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Human pace</h2></div>
+        <label class="switch-row"><input type="checkbox" id="hmEnabled" /><span><b>Act like a person</b><small>Waits a random time before each choice and click (the game keeps running)</small></span></label>
+        <div class="grid-2">
+          <label class="field"><span>Minimum (seconds)</span><input type="number" id="hmMin" min="0" max="15" step="0.5" /></label>
+          <label class="field"><span>Maximum (seconds)</span><input type="number" id="hmMax" min="0" max="15" step="0.5" /></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= PRO ========================= -->
+    <section id="tab-pro" class="tab-pane">
+      <div class="card pro-hero">
+        <h2>Pokebonk AI Bot Pro</h2>
+        <p class="help-txt">The free version plays the runs you start. Pro plays the whole game for you, run after run, without you at the keyboard.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>What Pro includes</h2></div>
+        <ul class="pro-list">
+          <li><b>Auto run</b><small>Starts the next run by itself and keeps going unattended</small></li>
+          <li><b>League autopilot</b><small>Chooses the run that unlocks and catches your next League member</small></li>
+          <li><b>Tasks, Mutation and events</b><small>Daily and weekly tasks, the Daily Mutation, the Stamp Book and Expedition contracts</small></li>
+          <li><b>Rewards on autopilot</b><small>Claims finished rewards and rerolls tasks the bot can't do</small></li>
+          <li><b>Lab automation</b><small>Spends Stardust along an upgrade plan you choose and claims achievements</small></li>
+          <li><b>Scheduled runs</b><small>Pick a Pokémon, mode and number of runs, and let it play them</small></li>
+          <li><b>Strategy tuning</b><small>Guardian timing, healing, kiting, chests, altars and Hypno lessons</small></li>
+          <li><b>Expedition tuning</b><small>When to leave and which items to keep in the bag</small></li>
+          <li><b>Profile Builder</b><small>Make your own profiles and sync the game's build plan</small></li>
+          <li><b>Share settings</b><small>Export your setup as a file or code and import others'</small></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Licenses</h2></div>
+        <p class="help-txt">One license works in one browser profile. Trial, monthly and lifetime keys are available.</p>
+        <a id="proLink" class="btn-primary full hidden" target="_blank" rel="noopener">Get Pro</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" width="120" height="32">
+  <!-- Fio de luzinhas de Natal (repete na horizontal). Cada lâmpada pisca no seu ritmo. -->
+  <style>
+    .b { animation: blink 1.8s ease-in-out infinite; transform-box: fill-box; }
+    .b1 { animation-duration: 1.6s; }
+    .b2 { animation-duration: 2.2s; animation-delay: -0.7s; }
+    .b3 { animation-duration: 1.3s; animation-delay: -0.3s; }
+    .b4 { animation-duration: 2.6s; animation-delay: -1.4s; }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      45% { opacity: 1; }
+      60% { opacity: 0.22; }
+      80% { opacity: 0.85; }
+    }
+    @media (prefers-reduced-motion: reduce) { .b { animation: none; } }
+  </style>
+  <defs>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5c6b54"/>
+      <stop offset="0.5" stop-color="#c9d1bf"/>
+      <stop offset="1" stop-color="#4a5744"/>
+    </linearGradient>
+  </defs>
+  <!-- fio -->
+  <path d="M0 3 Q15 11 30 3 T60 3 T90 3 T120 3" fill="none" stroke="#1b2f27" stroke-width="1.6"/>
+  <path d="M0 3 Q15 11 30 3 T60 3 T90 3 T120 3" fill="none" stroke="#3d6b57" stroke-width="0.6" opacity="0.8"/>
+
+  <!-- lâmpada: brilho + vidro + reflexo, e o soquete por cima -->
+  <g transform="translate(15 7) rotate(-10)">
+    <g class="b b1">
+      <ellipse cx="0" cy="9" rx="7" ry="8" fill="#ff3b4e" opacity="0.75" filter="url(#glow)"/>
+      <ellipse cx="0" cy="9" rx="3.6" ry="5.4" fill="#ff4d5e"/>
+      <ellipse cx="-1.2" cy="7.2" rx="1" ry="2" fill="#fff" opacity="0.7"/>
+    </g>
+    <rect x="-2.4" y="0" width="4.8" height="4.2" rx="1" fill="url(#cap)"/>
+  </g>
+  <g transform="translate(45 7) rotate(8)">
+    <g class="b b2">
+      <ellipse cx="0" cy="9" rx="7" ry="8" fill="#ffcf3a" opacity="0.75" filter="url(#glow)"/>
+      <ellipse cx="0" cy="9" rx="3.6" ry="5.4" fill="#ffd54f"/>
+      <ellipse cx="-1.2" cy="7.2" rx="1" ry="2" fill="#fff" opacity="0.75"/>
+    </g>
+    <rect x="-2.4" y="0" width="4.8" height="4.2" rx="1" fill="url(#cap)"/>
+  </g>
+  <g transform="translate(75 7) rotate(-6)">
+    <g class="b b3">
+      <ellipse cx="0" cy="9" rx="7" ry="8" fill="#38e07f" opacity="0.75" filter="url(#glow)"/>
+      <ellipse cx="0" cy="9" rx="3.6" ry="5.4" fill="#4fe08f"/>
+      <ellipse cx="-1.2" cy="7.2" rx="1" ry="2" fill="#fff" opacity="0.7"/>
+    </g>
+    <rect x="-2.4" y="0" width="4.8" height="4.2" rx="1" fill="url(#cap)"/>
+  </g>
+  <g transform="translate(105 7) rotate(11)">
+    <g class="b b4">
+      <ellipse cx="0" cy="9" rx="7" ry="8" fill="#47b8ff" opacity="0.75" filter="url(#glow)"/>
+      <ellipse cx="0" cy="9" rx="3.6" ry="5.4" fill="#5ec8ff"/>
+      <ellipse cx="-1.2" cy="7.2" rx="1" ry="2" fill="#fff" opacity="0.7"/>
+    </g>
+    <rect x="-2.4" y="0" width="4.8" height="4.2" rx="1" fill="url(#cap)"/>
+  </g>
+</svg>

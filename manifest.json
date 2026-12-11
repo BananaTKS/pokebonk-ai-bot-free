@@ -1,0 +1,67 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "__MSG_actionTitle__"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "i18n-core.js",
+        "i18n-zh.js",
+        "content/page-hook.js",
+        "content/league.js"
+      ],
+      "matches": [
+        "https://pokebonk.com/*",
+        "https://*.pokebonk.com/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "js": [
+        "i18n-core.js",
+        "i18n-zh.js",
+        "content/bridge.js"
+      ],
+      "matches": [
+        "https://pokebonk.com/*",
+        "https://*.pokebonk.com/*"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
+  "host_permissions": [
+    "https://pokebonk.com/*",
+    "https://*.pokebonk.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "version": "1.0.0",
+  "short_name": "Pokebonk AI Bot Free"
+}
