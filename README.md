@@ -1,5 +1,7 @@
 <p align="center"><img src="icons/icon128.png" alt="" width="96" /></p>
 
+<p align="center"><a href="https://github.com/BananaTKS/pokebonk-ai-bot-free/releases/latest"><img src="https://img.shields.io/github/v/release/BananaTKS/pokebonk-ai-bot-free?label=Latest version&color=e5484d" alt="Latest version" /></a></p>
+
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
 # Pokebonk AI Bot (Free)
