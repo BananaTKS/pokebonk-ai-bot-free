@@ -1,0 +1,91 @@
+/* =====================================================================
+   Panel themes. Classic Blue is the base palette in sidepanel.css (and in
+   December the Christmas palette). The others override the variables only.
+   ===================================================================== */
+
+/* ---------- Theme menu (header) ---------- */
+.top-tools { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.theme-pick { position: relative; }
+.theme-btn {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface);
+  cursor: pointer; padding: 0;
+}
+.theme-btn:hover { border-color: var(--accent); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.theme-btn .sw { width: 16px; height: 16px; }
+.sw {
+  display: inline-block; flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--sw-a), var(--sw-b));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+}
+.sw-classic { --sw-a: #5eb8ff; --sw-b: #1d3f8f; }
+.sw-red { --sw-a: #f05252; --sw-b: #8b1c1c; }
+.sw-emerald { --sw-a: #34d399; --sw-b: #0b5e46; }
+.sw-neon { --sw-a: #c084fc; --sw-b: #4c1d95; }
+.theme-btn .sw { background: linear-gradient(135deg, var(--accent), var(--surface-2)); }
+.theme-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; min-width: 170px;
+  display: flex; flex-direction: column; padding: 5px;
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.theme-menu-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--faint); padding: 4px 8px 6px; }
+.theme-menu button {
+  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  font: inherit; font-size: 12.5px; color: var(--text); background: none; border: 0;
+  border-radius: 6px; padding: 7px 8px; cursor: pointer;
+}
+.theme-menu button:hover, .theme-menu button:focus-visible { background: var(--surface-2); outline: none; }
+.theme-menu button[aria-checked="true"] { color: var(--accent); font-weight: 700; }
+.theme-menu button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
+
+/* ---------- Pokédex Red ---------- */
+html[data-theme="red"],
+html.xmas[data-theme="red"] {
+  --bg: #111113; --surface: #1b1b1f; --surface-2: #242429; --line: #2c2c33; --line-2: #3a3a44;
+  --text: #f4f4f5; --muted: #a1a1aa; --faint: #71717a;
+  --accent: #ef4444; --accent-soft: rgba(239, 68, 68, 0.15);
+  --gold: #facc15; --gold-soft: rgba(250, 204, 21, 0.14);
+  --green: #3ddc84; --green-soft: rgba(61, 220, 132, 0.14);
+  --radius: 14px;
+  --topbar-bg: linear-gradient(180deg, #2a1214 0%, rgba(17, 17, 19, 0.97) 100%);
+  --hero-bg: radial-gradient(120% 140% at 100% 0%, rgba(239, 68, 68, 0.18) 0%, transparent 55%), linear-gradient(160deg, #241416 0%, #18181b 100%);
+  --hero-border: #3f1d21;
+}
+
+/* ---------- Emerald ---------- */
+html[data-theme="emerald"],
+html.xmas[data-theme="emerald"] {
+  --bg: #06110d; --surface: #0c1d17; --surface-2: #11281f; --line: #16332a; --line-2: #20463a;
+  --text: #e7f6ef; --muted: #8fb3a3; --faint: #5c7f70;
+  --accent: #34d399; --accent-soft: rgba(52, 211, 153, 0.14);
+  --gold: #fbbf24; --gold-soft: rgba(251, 191, 36, 0.14);
+  --green: #3ddc84; --green-soft: rgba(61, 220, 132, 0.14);
+  --radius: 14px;
+  --topbar-bg: linear-gradient(180deg, #0f2a20 0%, rgba(6, 17, 13, 0.97) 100%);
+  --hero-bg: radial-gradient(120% 140% at 100% 0%, rgba(52, 211, 153, 0.16) 0%, transparent 55%), linear-gradient(160deg, #10291f 0%, #0b1c16 100%);
+  --hero-border: #1f4636;
+}
+
+/* ---------- Midnight Neon ---------- */
+html[data-theme="neon"],
+html.xmas[data-theme="neon"] {
+  --bg: #0b0616; --surface: #140c26; --surface-2: #1c1233; --line: #2a1d47; --line-2: #3b2a63;
+  --text: #efe9ff; --muted: #a99cc9; --faint: #6f6391;
+  --accent: #c084fc; --accent-soft: rgba(192, 132, 252, 0.16);
+  --gold: #22d3ee; --gold-soft: rgba(34, 211, 238, 0.14);
+  --green: #34f5c5; --green-soft: rgba(52, 245, 197, 0.14);
+  --violet: #f0abfc; --violet-soft: rgba(240, 171, 252, 0.16);
+  --radius: 16px;
+  --topbar-bg: radial-gradient(120% 140% at 0% 0%, #2b1452 0%, rgba(11, 6, 22, 0.97) 60%);
+  --hero-bg: radial-gradient(120% 140% at 100% 0%, rgba(34, 211, 238, 0.16) 0%, transparent 55%), linear-gradient(160deg, #241443 0%, #150d26 100%);
+  --hero-border: #3b2a63;
+}
+html[data-theme="neon"] .card,
+html[data-theme="neon"] .hero { box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35); }
+
+/* Christmas body glow follows the theme instead of the fixed red/green */
+html.xmas[data-theme="red"] body,
+html.xmas[data-theme="emerald"] body,
+html.xmas[data-theme="neon"] body { background: radial-gradient(120% 60% at 50% -10%, var(--accent-soft), transparent 60%), var(--bg); background-attachment: fixed; }

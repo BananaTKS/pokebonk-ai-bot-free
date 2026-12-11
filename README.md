@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/icon128.png" alt="" width="96" /></p>
+
 # Pokebonk AI Bot (Free)
 
 A free Chrome extension that plays [PokéBonk](https://pokebonk.com/) runs for you.
@@ -16,6 +18,7 @@ it moves, fights, picks level-up rewards and buys chests.
 - **Automatic Pokémon detection**: your Pokémon is recognised and played with its built-in profile.
 - **Human pace**: waits a random time before each choice and click.
 - **Live overview**: zone, HP, gold, ultimate charge, map and the bot's last decision.
+- **Four themes**: Classic Blue, Pokédex Red, Emerald and Midnight Neon. The toolbar icon matches the theme you pick.
 
 ## Languages
 
@@ -28,6 +31,14 @@ Switch between them with the **EN / 中文** button in the side panel.
 
 <p align="left">
   <img src="docs/overview-zh.png" alt="The side panel in Simplified Chinese" width="280" />
+</p>
+
+## Themes
+
+Pick a theme from the colour button next to the language switch.
+
+<p align="center">
+  <img src="docs/themes.png" alt="Classic Blue, Pokédex Red, Emerald and Midnight Neon themes" width="100%" />
 </p>
 
 ## Install

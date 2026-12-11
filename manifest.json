@@ -1,9 +1,10 @@
 {
   "action": {
     "default_icon": {
-      "128": "icons/icon128.png",
       "16": "icons/icon16.png",
-      "48": "icons/icon48.png"
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
     },
     "default_title": "__MSG_actionTitle__"
   },
@@ -47,9 +48,10 @@
     "https://*.pokebonk.com/*"
   ],
   "icons": {
-    "128": "icons/icon128.png",
     "16": "icons/icon16.png",
-    "48": "icons/icon48.png"
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
   "manifest_version": 3,
   "name": "__MSG_extName__",

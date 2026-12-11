@@ -1,5 +1,6 @@
 import { BUILTIN_PROFILES, DEFAULT_CONFIG } from "./profiles/profiles.js";
 import { tIn } from "./i18n.js";
+import { iconPaths, normTheme } from "./theme.js";
 
 // Abre o painel lateral automaticamente ao clicar no ícone da extensão
 chrome.sidePanel
@@ -221,4 +222,20 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 
   return false;
+});
+
+// ---------------- Toolbar icon follows the panel theme ----------------
+let actionIconTheme = null;
+function applyActionIcon(theme) {
+  const t = normTheme(theme);
+  if (t === actionIconTheme) return;
+  actionIconTheme = t;
+  chrome.action.setIcon({ path: iconPaths(t) }).catch((err) => console.warn("[PokéBonk] setIcon:", err));
+}
+chrome.storage.local
+  .get("pbConfig")
+  .then(({ pbConfig }) => applyActionIcon(pbConfig?.theme))
+  .catch(() => {});
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.pbConfig) applyActionIcon(changes.pbConfig.newValue?.theme);
 });

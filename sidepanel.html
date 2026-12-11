@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pokebonk AI Bot (Free)</title>
   <script src="season-theme.js"></script>
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="sidepanel.css" />
+  <link rel="stylesheet" href="themes.css" />
 </head>
 <body>
   <header class="topbar">
@@ -17,9 +19,21 @@
           <span id="connBadge" class="badge badge-offline">Disconnected</span>
         </div>
       </div>
-      <div id="langSw" class="lang-sw" role="group" aria-label="Language / 语言" data-i18n-skip>
-        <button type="button" data-lang="en-US" aria-pressed="false">EN</button>
-        <button type="button" data-lang="zh-CN" aria-pressed="false" lang="zh-CN">中文</button>
+      <div class="top-tools">
+        <div class="theme-pick">
+          <button type="button" id="themeBtn" class="theme-btn" aria-haspopup="menu" aria-expanded="false" title="Theme"><span class="sw" aria-hidden="true"></span></button>
+          <div id="themeMenu" class="theme-menu hidden" role="menu" aria-label="Theme">
+            <div class="theme-menu-title">Theme</div>
+            <button type="button" role="menuitemradio" aria-checked="true" data-theme="classic"><span class="sw sw-classic" aria-hidden="true"></span>Classic Blue</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme="red"><span class="sw sw-red" aria-hidden="true"></span>Pokédex Red</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme="emerald"><span class="sw sw-emerald" aria-hidden="true"></span>Emerald</button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme="neon"><span class="sw sw-neon" aria-hidden="true"></span>Midnight Neon</button>
+          </div>
+        </div>
+        <div id="langSw" class="lang-sw" role="group" aria-label="Language / 语言" data-i18n-skip>
+          <button type="button" data-lang="en-US" aria-pressed="false">EN</button>
+          <button type="button" data-lang="zh-CN" aria-pressed="false" lang="zh-CN">中文</button>
+        </div>
       </div>
     </div>
 

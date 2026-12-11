@@ -19,6 +19,9 @@
   --violet-soft: rgba(168, 139, 255, 0.16);
   --orange: #ff9d4d;
   --radius: 12px;
+  --topbar-bg: linear-gradient(180deg, #0d1424 0%, rgba(10, 15, 28, 0.96) 100%);
+  --hero-bg: radial-gradient(120% 140% at 100% 0%, rgba(94, 184, 255, 0.16) 0%, transparent 55%), linear-gradient(160deg, #142038 0%, #101828 100%);
+  --hero-border: #22314f;
   --radius-sm: 8px;
 }
 
@@ -47,7 +50,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: linear-gradient(180deg, #0d1424 0%, rgba(10, 15, 28, 0.96) 100%);
+  background: var(--topbar-bg);
   border-bottom: 1px solid var(--line);
   padding: 12px 12px 0;
   backdrop-filter: blur(6px);
@@ -198,10 +201,8 @@ code {
 .hero {
   border-radius: var(--radius);
   padding: 14px;
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(94, 184, 255, 0.16) 0%, transparent 55%),
-    linear-gradient(160deg, #142038 0%, #101828 100%);
-  border: 1px solid #22314f;
+  background: var(--hero-bg);
+  border: 1px solid var(--hero-border);
 }
 .hero-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
 .hero-timer { margin-left: auto; font: 700 12px ui-monospace, Consolas, monospace; color: var(--muted); }
@@ -579,6 +580,7 @@ html.xmas {
   --accent: #ff5f6d;
   --accent-soft: rgba(255, 95, 109, 0.15);
   --green: #4fe08f;
+  --topbar-bg: linear-gradient(180deg, #0f1d18 0%, rgba(11, 20, 17, 0.96) 100%);
 }
 html.xmas body {
   background:
@@ -622,7 +624,7 @@ html.xmas nav { position: relative; z-index: 1; }
 html.xmas .topbar {
   position: sticky;
   z-index: 10;
-  background: linear-gradient(180deg, #0f1d18 0%, rgba(11, 20, 17, 0.96) 100%);
+  background: var(--topbar-bg);
   border-bottom: 0;
 }
 /* Faixa de bengala doce + luzinhas sob o topo */
