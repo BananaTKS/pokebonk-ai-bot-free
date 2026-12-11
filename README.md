@@ -22,12 +22,6 @@ English and 简体中文 (using the game's official Chinese terms).
 
 Works in Chrome and other Chromium browsers (Edge, Opera, Brave).
 
-## Pro version
-
-**Pokebonk AI Bot Pro** plays the whole game unattended: it starts runs by itself, works through
-the League, tasks, the Daily Mutation and events, claims rewards, runs the Lab, and adds
-strategy tuning, a Profile Builder and settings sharing. See the **Pro ★** tab in the extension.
-
 ## Disclaimer
 
-Fan-made and not affiliated with PokéBonk. Use at your own risk.
+This project is not affiliated with PokéBonk. Use it at your own risk.
