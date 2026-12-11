@@ -26,7 +26,7 @@ it moves, fights, picks level-up rewards and buys chests.
 
 Switch between them with the **EN / 中文** button in the side panel.
 
-<p align="center">
+<p align="left">
   <img src="docs/overview-zh.png" alt="The side panel in Simplified Chinese" width="280" />
 </p>
 
