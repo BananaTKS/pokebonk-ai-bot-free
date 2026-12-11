@@ -1,7 +1,6 @@
-// Applies the saved panel theme before the page paints, so it never flashes the default colours.
+// Applies the saved panel theme (default: Pokédex Red) before the page paints, so it never flashes.
 (() => {
   try {
-    const t = localStorage.getItem("pbTheme");
-    if (t) document.documentElement.dataset.theme = t;
+    document.documentElement.dataset.theme = localStorage.getItem("pbTheme") || "red";
   } catch {}
 })();

@@ -1,13 +1,15 @@
-// Panel themes: Classic Blue (default), Pokédex Red, Emerald, Midnight Neon.
+// Panel themes: Pokédex Red (default), Sapphire, Emerald, Midnight Neon.
+// Internal ids: red, classic (Sapphire, the original blue palette), emerald, neon.
 // Colours live in themes.css; this file switches them and the matching icon.
-export const THEMES = ["classic", "red", "emerald", "neon"];
+export const THEMES = ["red", "classic", "emerald", "neon"];
+export const DEFAULT_THEME = "red";
 
 export function normTheme(t) {
-  return THEMES.includes(t) ? t : "classic";
+  return THEMES.includes(t) ? t : DEFAULT_THEME;
 }
 
 function iconFile(theme, size) {
-  return theme === "classic" ? `icons/icon${size}.png` : `icons/themes/${theme}-${size}.png`;
+  return theme === DEFAULT_THEME ? `icons/icon${size}.png` : `icons/themes/${theme}-${size}.png`;
 }
 
 // For chrome.action.setIcon (background) — paths are relative to the extension root.
