@@ -7546,6 +7546,41 @@
   if (window.__pbRun) state.run = window.__pbRun;
   if (window.__pbDex) state.dex = window.__pbDex;
 
+  // Clicking another app makes the game open its pause menu. While the game is still visible
+  // on screen (second monitor, side by side) and Auto-Play is on, close it and keep playing.
+  // Only when the window is NOT focused: a pause you open yourself with Esc stays open. A hidden
+  // or minimised tab is left alone; nothing here changes what the page reports to the game.
+  let pausedSince = 0;
+  const focusPauseTimer = setInterval(() => {
+    if (hookDisposed) return clearInterval(focusPauseTimer);
+    const run = state.app?.run;
+    const ok =
+      run &&
+      run.state === "paused" &&
+      state.config.autoPlayEnabled &&
+      state.licensed !== false &&
+      document.visibilityState === "visible" &&
+      !document.hasFocus() &&
+      !run.coop &&
+      !run.versus;
+    if (!ok) {
+      pausedSince = 0;
+      return;
+    }
+    if (!pausedSince) pausedSince = performance.now();
+    if (performance.now() - pausedSince < 1500) return;
+    pausedSince = 0;
+    try {
+      if (typeof run.resume === "function") run.resume();
+      if (run.state === "play") {
+        state.objective = _t("Pause menu closed: the game window lost focus but is still visible");
+        console.info("[PokéBonk] Pause menu closed (window unfocused, still visible).");
+      }
+    } catch (err) {
+      console.warn("[PokéBonk] Could not close the pause menu:", err);
+    }
+  }, 1000);
+
   emit("MAIN_READY", { ts: performance.now() });
   requestAnimationFrame(tick);
 })();
