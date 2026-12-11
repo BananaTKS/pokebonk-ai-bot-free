@@ -5,6 +5,7 @@
 import "./lang-init.js";
 import { _t, _tp, applyStatic, getLang, setLang, locale, detectLang } from "./i18n.js";
 import { applyTheme, initThemePicker, normTheme } from "./theme.js";
+import { initUpdateUi } from "./update-ui.js";
 import { DEFAULT_CONFIG } from "./profiles/profiles.js";
 
 // Where the "Get Pro" button on the Pro page points. Leave empty to hide the button.
@@ -241,3 +242,6 @@ chrome.storage.onChanged?.addListener((changes, area) => {
   const t = changes.pbConfig?.newValue?.theme;
   if (area === "local" && t && normTheme(t) !== document.documentElement.dataset.theme) applyTheme(t);
 });
+
+// ---------------- Update check (banner + Settings card) ----------------
+initUpdateUi();

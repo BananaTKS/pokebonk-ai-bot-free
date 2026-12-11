@@ -1,6 +1,7 @@
 import { BUILTIN_PROFILES, DEFAULT_CONFIG } from "./profiles/profiles.js";
 import { tIn } from "./i18n.js";
 import { iconPaths, normTheme } from "./theme.js";
+import { checkForUpdate, readUpdate } from "./update-check.js";
 
 // Abre o painel lateral automaticamente ao clicar no ícone da extensão
 chrome.sidePanel
@@ -134,6 +135,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return false;
   }
 
+  if (msg.type === "PB_UPDATE_CHECK") {
+    // Only the extension's own pages (side panel) may trigger network checks.
+    if (sender?.id !== chrome.runtime.id || sender.tab) return false;
+    checkForUpdate({ force: msg.force === true })
+      .catch(() => readUpdate())
+      .then((update) => sendResponse({ ok: true, update }));
+    return true;
+  }
+
   if (msg.type === "PB_GET_INIT_STATE") {
     (async () => {
       const { config, customProfiles } = await ensureDefaults();
@@ -239,3 +249,6 @@ chrome.storage.local
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && changes.pbConfig) applyActionIcon(changes.pbConfig.newValue?.theme);
 });
+
+// ---------------- Update check on browser start (throttled to every 6 hours) ----------------
+checkForUpdate().catch(() => {});

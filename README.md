@@ -19,6 +19,7 @@ it moves, fights, picks level-up rewards and buys chests.
 - **Human pace**: waits a random time before each choice and click.
 - **Live overview**: zone, HP, gold, ultimate charge, map and the bot's last decision.
 - **Four themes**: Ruby (default), Sapphire, Emerald and Midnight Neon. The toolbar icon matches the theme you pick.
+- **Update check**: the side panel tells you when a new version is published here, with a download button. Press **Check for updates** in Settings to look right away.
 
 ## Languages
 
@@ -49,6 +50,10 @@ Pick a theme from the colour button next to the language switch.
 4. Open https://pokebonk.com/ and click the extension icon to open the side panel.
 
 Works in Chrome and other Chromium browsers (Edge, Opera, Brave).
+
+## Updating
+
+Download the latest release, unzip it over your current folder, then press the reload button on the extension in `chrome://extensions`. Your settings are kept.
 
 ## Disclaimer
 

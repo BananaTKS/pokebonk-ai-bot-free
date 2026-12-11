@@ -8,6 +8,7 @@
   <script src="theme-init.js"></script>
   <link rel="stylesheet" href="sidepanel.css" />
   <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="update.css" />
 </head>
 <body>
   <header class="topbar">
@@ -52,6 +53,7 @@
       <button class="tab tab-pro" data-tab="tab-pro">Pro ★</button>
     </nav>
   </header>
+  <div id="updateBanner" class="update-banner hidden" role="status" aria-live="polite"></div>
 
 
   <main class="content">
@@ -96,6 +98,14 @@
 
     <!-- ========================= SETTINGS ========================= -->
     <section id="tab-settings" class="tab-pane">
+      <div class="card">
+        <div class="card-head"><h2>Updates</h2></div>
+        <div class="upd-row">
+          <span class="upd-ver"><span>Installed version</span> <b id="updVersion">—</b></span>
+          <button type="button" id="updCheckBtn" class="upd-check">Check for updates</button>
+        </div>
+        <p id="updStatus" class="upd-status" aria-live="polite"></p>
+      </div>
       <div class="card">
         <div class="card-head"><h2>Auto-Play</h2></div>
         <p class="help-txt">Start a run in the game yourself. While Auto-Play is on, the AI controls your Pokémon: it moves, fights, picks level-up rewards and buys chests. Hold an arrow key to take over; it resumes when you let go. Shortcut: Alt + A.</p>

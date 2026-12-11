@@ -1,0 +1,42 @@
+/* Update banner (top of the panel) and the Updates card in Settings. */
+.update-banner {
+  margin: 10px 12px 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid color-mix(in srgb, var(--green) 45%, transparent);
+  background: color-mix(in srgb, var(--green) 10%, var(--surface));
+  font-size: 12.5px;
+}
+.update-banner.upd-required {
+  border-color: color-mix(in srgb, var(--red) 55%, transparent);
+  background: color-mix(in srgb, var(--red) 14%, var(--surface));
+}
+.upd-head { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 13px; }
+.upd-ico {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--green); color: var(--bg); font-size: 11px; font-weight: 800; flex: none;
+}
+.upd-required .upd-ico { background: var(--red); }
+.upd-text { margin: 6px 0 4px; color: var(--muted); white-space: pre-line; line-height: 1.45; }
+.upd-how summary { cursor: pointer; color: var(--green); font-weight: 600; margin-top: 2px; }
+.upd-required .upd-how summary { color: var(--red); }
+.upd-how ol { margin: 6px 0 2px; padding-left: 18px; color: var(--muted); line-height: 1.5; }
+.upd-actions { display: flex; gap: 8px; margin-top: 8px; }
+.upd-btn {
+  padding: 6px 14px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 700; font-size: 12px;
+  background: var(--green); color: var(--bg);
+}
+.upd-required .upd-btn { background: var(--red); color: #fff; }
+.upd-btn:hover { filter: brightness(1.08); }
+.upd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.upd-ver { color: var(--muted); font-size: 12.5px; }
+.upd-ver b { color: var(--text); }
+.upd-check {
+  padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 12px;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text);
+}
+.upd-check:hover:not(:disabled) { border-color: var(--accent); }
+.upd-check:disabled { opacity: 0.6; cursor: progress; }
+.upd-status { margin: 8px 0 0; font-size: 12px; min-height: 1em; color: var(--muted); }
+.upd-status.good { color: var(--green); }
+.upd-status.bad { color: var(--red); }
