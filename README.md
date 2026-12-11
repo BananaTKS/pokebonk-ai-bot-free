@@ -1,5 +1,7 @@
 <p align="center"><img src="icons/icon128.png" alt="" width="96" /></p>
 
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
+
 # Pokebonk AI Bot (Free)
 
 A free Chrome extension that plays [PokéBonk](https://pokebonk.com/) runs for you.
@@ -28,7 +30,7 @@ it moves, fights, picks level-up rewards and buys chests.
 | English | ✅ |
 | 简体中文 (Simplified Chinese) | ✅ |
 
-Switch between them with the **EN / 中文** button in the side panel.
+Switch between them with the **EN / 中文** button in the side panel. A [Chinese version of this README](README.zh-CN.md) is available too.
 
 <p align="left">
   <img src="docs/overview-zh.png" alt="The side panel in Simplified Chinese" width="280" />
@@ -44,7 +46,7 @@ Pick a theme from the colour button next to the language switch.
 
 ## Install
 
-1. Download this repository (**Code → Download ZIP**) and unzip it.
+1. Download the latest `pokebonk-ai-bot-free-v….zip` from [Releases](https://github.com/BananaTKS/pokebonk-ai-bot-free/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the unzipped folder.
 4. Open https://pokebonk.com/ and click the extension icon to open the side panel.
