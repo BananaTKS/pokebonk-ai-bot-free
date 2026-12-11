@@ -566,7 +566,7 @@
     // O bot joga melhor com quem tem perfil cadastrado
     if ((ctx.prefs.profileSpecies || []).includes(id)) {
       sc += 35 * W;
-      why.push("has a saved profile");
+      why.push(_t("has a saved profile"));
     }
 
     // Foco de status: kit inicial que aplica o status vale muito; tipo certo vale um pouco
@@ -576,10 +576,10 @@
       const types = speciesTypes(dex, id);
       if (kit.includes(fs.code)) {
         sc += 220;
-        why.push("kit aplica o status pedido");
+        why.push(_t("starting kit applies the requested status"));
       } else if (fs.types.some((t) => types.includes(t))) {
         sc += 110;
-        why.push("tipo aplica o status pedido");
+        why.push(_t("type applies the requested status"));
       } else {
         sc -= 80;
       }
@@ -587,7 +587,7 @@
     } else if (task.types) {
       if (speciesTypes(dex, id).some((t) => task.types.includes(t))) {
         sc += 60;
-        why.push("tipo adequado");
+        why.push(_t("suitable type"));
       }
     }
 
@@ -945,6 +945,7 @@
 
   function planEvent(ctx, info) {
     if (!info) return { summary: null, task: null, alerts: [] };
+    if (typeof info.name === "string") info = { ...info, name: _g(info.name) };
     const alerts = [];
     const cat = EVENT_CATALOG[info.id] || null;
     const mode = info.mode || cat?.mode || null;
@@ -1069,7 +1070,7 @@
       priority: 1,
       rush: { fast },
       why: parts.length
-        ? _t("Event {0}: {1}{2}{3}", info.name, parts.slice(0, 3).join(" · "), tail, fast ? " · fast rooms" : "")
+        ? _t("Event {0}: {1}{2}{3}", info.name, parts.slice(0, 3).join(" · "), tail, fast ? _t(" · fast rooms") : "")
         : _t("Event {0}: farm Trophies", info.name)
     };
   }

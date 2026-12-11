@@ -111,6 +111,8 @@
         } else if (!exact.has(from)) exact.set(from, to);
       }
       tpls.sort((a, b) => b.fixed - a.fixed);
+      // The game sometimes shows its raw Spanish source text (event names): look those up too.
+      if (D) for (const es of keys) if (!exact.has(es) && typeof D[es] === "string" && !/\{\w+\}/.test(es)) exact.set(es, D[es]);
       const p = { exact, tpls, memo: new Map() };
       pairs.set(key, p);
       return p;
@@ -138,7 +140,12 @@
       if (typeof s !== "string" || !s) return s;
       const src = gameLang();
       const dst = panelLang();
-      if (src === dst) return s;
+      if (src === dst && src !== "es") {
+        // Same language as the game, but the text may still be a raw Spanish source key.
+        load(dst);
+        const D = cats.get(dst);
+        return D && typeof D[s] === "string" && !/\{\w+\}/.test(s) ? D[s] : s;
+      }
       load(src);
       load(dst);
       const p = pair(src, dst);
