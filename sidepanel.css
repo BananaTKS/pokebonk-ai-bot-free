@@ -802,3 +802,9 @@ a.btn-primary { display: block; text-align: center; text-decoration: none; margi
   color: var(--text, #e6ebf5); background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.55); }
 .dup-banner strong { color: #fca5a5; }
 .dup-banner.hidden { display: none; }
+
+/* Version next to the title */
+.brand-txt h1 .app-ver { margin-left: 2px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.3px; vertical-align: 2px; color: var(--muted); background: var(--accent-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--line-2, rgba(255, 255, 255, 0.12)); }
+.brand-txt h1 .app-ver:empty { display: none; }

@@ -267,3 +267,9 @@ chrome.storage.onChanged.addListener((c, area) => {
   if (area === "local" && c.pbDuplicateAt) renderDupBanner();
 });
 new MutationObserver(renderDupBanner).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+// Version next to the title (from manifest.json), so users can tell which build they run.
+{
+  const v = document.getElementById("appVersion");
+  if (v) v.textContent = "v" + chrome.runtime.getManifest().version;
+}

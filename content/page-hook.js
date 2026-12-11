@@ -29,6 +29,125 @@
   const _t = (s, ...a) => _fill(I18N.t(I18N.lang, s, a), a);
   const _tp = (s) => I18N.tp(I18N.lang, s);
 
+  // Text the game writes itself (task and event descriptions, League names, move and item names)
+  // arrives in the GAME's language. Translate it into the panel language with the game's own
+  // official catalogs: the same files the game loads for its language picker. Keys are the
+  // game's Spanish source strings; templates use {name} placeholders like the game's own t().
+  const gameText = (() => {
+    const LANGS = ["es", "en", "pt", "fr", "ja", "zh", "zht", "ko", "ru", "de", "it"];
+    const cats = new Map(); // game lang -> catalog object (null for "es": keys are the source)
+    const pairs = new Map(); // "src>dst" -> { exact: Map, tpls: [], memo: Map }
+    let urls = null;
+    let urlsLoading = null;
+    const loading = new Set();
+    const gameLang = () => {
+      try {
+        const v = localStorage.getItem("pokebonk.lang");
+        if (LANGS.includes(v)) return v;
+      } catch {}
+      for (const raw of navigator.languages?.length ? navigator.languages : [navigator.language]) {
+        const l = String(raw || "").toLowerCase();
+        const b = l.split("-")[0];
+        if (b === "zh" && /-(tw|hk|mo|hant)\b/.test(l)) return "zht";
+        if (LANGS.includes(b)) return b;
+      }
+      return "en";
+    };
+    const panelLang = () => (I18N.lang === "zh-CN" ? "zh" : "en");
+    async function findUrls() {
+      const srcs = [...document.querySelectorAll('script[type="module"][src], link[rel="modulepreload"][href]')]
+        .map((e) => e.src || e.href)
+        .filter((u) => /\/assets\/main-[^/]*\.js(\?|$)/.test(u));
+      for (const src of srcs) {
+        try {
+          const text = await (await fetch(src)).text();
+          const out = {};
+          // Last map wins: it is the one the game's catalog loader reads.
+          for (const m of text.matchAll(/"\.\/(\w+)\.json":\(\)=>\w+\(\(\)=>import\(`\.\/([\w.-]+\.js)`\)/g)) out[m[1]] = new URL(m[2], src).href;
+          if (Object.keys(out).length) return out;
+        } catch {}
+      }
+      return {};
+    }
+    function load(lang) {
+      if (lang === "es") return cats.set("es", null);
+      if (cats.has(lang) || loading.has(lang)) return;
+      loading.add(lang);
+      (async () => {
+        try {
+          if (!urls) urls = await (urlsLoading ||= findUrls());
+          if (!urls[lang]) throw new Error("no catalog for " + lang);
+          const mod = await import(urls[lang]);
+          const json = await (await fetch(new URL(mod.default, urls[lang]).href)).json();
+          if (json && typeof json === "object") cats.set(lang, json);
+        } catch (err) {
+          console.warn("[PokéBonk] Game text catalog unavailable:", lang, err?.message || err);
+          cats.set(lang, undefined);
+        } finally {
+          loading.delete(lang);
+        }
+      })();
+    }
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    function pair(src, dst) {
+      const key = src + ">" + dst;
+      if (pairs.has(key)) return pairs.get(key);
+      const S = cats.get(src);
+      const D = cats.get(dst);
+      if (S === undefined || D === undefined) return null;
+      const keys = Object.keys(S || D || {});
+      const exact = new Map();
+      const tpls = [];
+      for (const es of keys) {
+        const from = S ? S[es] : es;
+        const to = D ? D[es] : es;
+        if (typeof from !== "string" || typeof to !== "string" || !from) continue;
+        if (/\{\w+\}/.test(from)) {
+          const vars = [];
+          const re = new RegExp("^" + from.split(/\{(\w+)\}/).map((p, i) => (i % 2 ? (vars.push(p), "(.+?)") : esc(p))).join("") + "$", "s");
+          // Templates need real fixed text: "{a} {b}"-style ones would reorder ordinary words.
+          const fixed = from.replace(/\{\w+\}/g, "").replace(/[\s\p{P}]/gu, "").length;
+          if (fixed >= 3) tpls.push({ re, vars, to, fixed });
+        } else if (!exact.has(from)) exact.set(from, to);
+      }
+      tpls.sort((a, b) => b.fixed - a.fixed);
+      const p = { exact, tpls, memo: new Map() };
+      pairs.set(key, p);
+      return p;
+    }
+    function tr(p, s, depth) {
+      if (p.exact.has(s)) return p.exact.get(s);
+      if (depth > 2) return s;
+      if (p.memo.has(s)) return p.memo.get(s);
+      let out = s;
+      for (const t of p.tpls) {
+        const m = t.re.exec(s);
+        if (!m) continue;
+        out = t.to.replace(/\{(\w+)\}/g, (all, name) => {
+          const i = t.vars.indexOf(name);
+          return i < 0 ? all : String(m[i + 1] ?? "").split(" · ").map((x) => tr(p, x, depth + 1)).join(" · ");
+        });
+        break;
+      }
+      if (p.memo.size > 3000) p.memo.clear();
+      p.memo.set(s, out);
+      return out;
+    }
+    // exactOnly: names (moves, items...) are never run through templates.
+    return (s, exactOnly = false) => {
+      if (typeof s !== "string" || !s) return s;
+      const src = gameLang();
+      const dst = panelLang();
+      if (src === dst) return s;
+      load(src);
+      load(dst);
+      const p = pair(src, dst);
+      if (!p) return s;
+      return exactOnly ? (p.exact.has(s) ? p.exact.get(s) : s) : tr(p, s, 0);
+    };
+  })();
+  I18N.game = gameText;
+
   // Perfis embutidos espelhados para execução autônoma no MAIN world
   const BUILTIN_PROFILES = {
     "totodile-158": {
@@ -1628,10 +1747,10 @@
         }
 
         const label = best.offer.kind === "newMove"
-          ? getMoveDef(best.offer.id)?.name || _t("New Move #{0}", best.offer.id)
+          ? _tp(gameText(getMoveDef(best.offer.id)?.name, true)) || _t("New Move #{0}", best.offer.id)
           : best.offer.kind === "upMove"
             ? _t("Upgrade {0}", run.player?.moves?.[best.offer.slot]?.def?.name || _t("Move"))
-            : _t("Vitamin {0}", state.dex?.items?.[best.offer.vit]?.name || best.offer.vit);
+            : _t("Vitamin {0}", gameText(state.dex?.items?.[best.offer.vit]?.name, true) || best.offer.vit);
         state.lastDecision = _t("Level-Up: {0}", label);
         state.pendingModal = null;
         cb(best.offer);
@@ -1666,7 +1785,7 @@
         const { itemKey, cb } = modal;
         // Sobrevivência: Macho Brace (+50% XP, −10% velocidade) compensa — XP rende gaiolas/Treino
         const avoid = (profile.avoidItems || []).includes(itemKey) && !(run.endless && itemKey === "macho-brace");
-        state.lastDecision = avoid ? _t("Chest: Selling {0}", state.dex?.items?.[itemKey]?.name || itemKey) : _t("Chest: Equipping {0}", state.dex?.items?.[itemKey]?.name || itemKey);
+        state.lastDecision = avoid ? _t("Chest: Selling {0}", gameText(state.dex?.items?.[itemKey]?.name, true) || itemKey) : _t("Chest: Equipping {0}", gameText(state.dex?.items?.[itemKey]?.name, true) || itemKey);
         state.pendingModal = null;
         cb(!avoid);
         return;

@@ -41,6 +41,8 @@
   // Idioma: definido pelo page-hook.js (window.__pbI18n), que roda antes deste arquivo
   const _fill = (s, a) => (a.length && typeof s === "string" ? s.replace(/\{(\d+)\}/g, (m, i) => (Number(i) < a.length ? String(a[i]) : m)) : s);
   const _t = (s, ...a) => _fill(window.__pbI18n.t(window.__pbI18n.lang, s, a), a);
+  // Game-written text (task descriptions, names) in the panel language; see gameText in page-hook.js.
+  const _g = (s) => (typeof window.__pbI18n.game === "function" ? window.__pbI18n.game(s) : s);
   const TIER_NAMES_EN = ["Normal", "Hard", "Nightmare"];
   const tierName = (t) => (TIER_NAMES_EN[t] != null ? _t(TIER_NAMES_EN[t]) : String(t));
   // Lendário do Santuário de cada bioma
@@ -129,7 +131,7 @@
         ready: !inLeague && ready.has(id),
         frac: Number(prog.frac) || 0,
         parts: prog.parts.map((p) => ({
-          desc: typeof p.desc === "string" ? p.desc : String(p.counter),
+          desc: typeof p.desc === "string" ? _g(p.desc) : String(p.counter),
           counter: String(p.counter),
           goal: Number(p.goal) || 0,
           value: Math.min(Number(p.goal) || 0, Number(p.value) || 0)
@@ -817,8 +819,8 @@
           period,
           slot,
           id: def.id,
-          name: def.name || def.id,
-          desc: def.desc || def.metric,
+          name: (typeof window.__pbI18n.game === "function" ? window.__pbI18n.game(def.name, true) : def.name) || def.id,
+          desc: _g(def.desc) || def.metric,
           metric: def.metric,
           goal,
           prog,
@@ -950,7 +952,7 @@
       // Evento de outro modo de jogo (ex.: PokéDefensa): só mostra o progresso, sem tarefa
       const quests = cat.quests.map((q) => {
         const v = Math.min(q.goal, Number(info.counters?.[q.counter]) || 0);
-        return { id: q.id, desc: q.desc, counter: q.counter, goal: q.goal, value: v, done: v >= q.goal, known: false };
+        return { id: q.id, desc: _g(q.desc), counter: q.counter, goal: q.goal, value: v, done: v >= q.goal, known: false };
       });
       const open = quests.filter((q) => !q.done).length;
       return {
@@ -965,7 +967,7 @@
       const v = Math.min(Number(q.goal) || 0, Number(info.counters?.[q.counter]) || 0);
       const known = mode === "expedition" ? Boolean(EXP_COUNTERS[q.counter]) : mode === "bossrush" ? Boolean(RUSH_COUNTERS[q.counter]) : false;
       if (!known && v < q.goal) alerts.push(_t("Event \"{0}\": unrecognized objective \"{1}\" ({2})", info.name, q.desc || q.counter, q.counter));
-      return { id: q.id, desc: q.desc || q.counter, counter: q.counter, goal: Number(q.goal) || 0, value: v, done: v >= (Number(q.goal) || 0), known };
+      return { id: q.id, desc: _g(q.desc) || q.counter, counter: q.counter, goal: Number(q.goal) || 0, value: v, done: v >= (Number(q.goal) || 0), known };
     });
     if (!quests.length) alerts.push(_t("Event \"{0}\": couldn't find the objective list (Stamp Book).", info.name));
 
