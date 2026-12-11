@@ -1,4 +1,4 @@
-// Panel themes: Pokédex Red (default), Sapphire, Emerald, Midnight Neon.
+// Panel themes: Ruby (default), Sapphire, Emerald, Midnight Neon.
 // Internal ids: red, classic (Sapphire, the original blue palette), emerald, neon.
 // Colours live in themes.css; this file switches them and the matching icon.
 export const THEMES = ["red", "classic", "emerald", "neon"];

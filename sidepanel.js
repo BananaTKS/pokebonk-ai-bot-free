@@ -225,7 +225,7 @@ async function init() {
 
 init();
 
-// ---------------- Theme (Pokédex Red / Sapphire / Emerald / Midnight Neon) ----------------
+// ---------------- Theme (Ruby / Sapphire / Emerald / Midnight Neon) ----------------
 initThemePicker({
   onPick: (theme) => {
     appConfig = { ...appConfig, theme };

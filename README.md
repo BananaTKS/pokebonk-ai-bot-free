@@ -18,7 +18,7 @@ it moves, fights, picks level-up rewards and buys chests.
 - **Automatic Pokémon detection**: your Pokémon is recognised and played with its built-in profile.
 - **Human pace**: waits a random time before each choice and click.
 - **Live overview**: zone, HP, gold, ultimate charge, map and the bot's last decision.
-- **Four themes**: Pokédex Red (default), Sapphire, Emerald and Midnight Neon. The toolbar icon matches the theme you pick.
+- **Four themes**: Ruby (default), Sapphire, Emerald and Midnight Neon. The toolbar icon matches the theme you pick.
 
 ## Languages
 
@@ -38,7 +38,7 @@ Switch between them with the **EN / 中文** button in the side panel.
 Pick a theme from the colour button next to the language switch.
 
 <p align="center">
-  <img src="docs/themes.png" alt="Pokédex Red, Sapphire, Emerald and Midnight Neon themes" width="100%" />
+  <img src="docs/themes.png" alt="Ruby, Sapphire, Emerald and Midnight Neon themes" width="100%" />
 </p>
 
 ## Install

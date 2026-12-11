@@ -1,5 +1,5 @@
 /* =====================================================================
-   Panel themes. Pokédex Red is the default. Sapphire (id "classic") is the
+   Panel themes. Ruby is the default. Sapphire (id "classic") is the
    base palette in sidepanel.css (in December the Christmas palette); the
    others override the variables only.
    ===================================================================== */
@@ -41,7 +41,7 @@
 .theme-menu button[aria-checked="true"] { color: var(--accent); font-weight: 700; }
 .theme-menu button[aria-checked="true"]::after { content: "✓"; margin-left: auto; }
 
-/* ---------- Pokédex Red ---------- */
+/* ---------- Ruby ---------- */
 /* Sapphire (id "classic"): the original blue palette, stated explicitly so the
    December Christmas palette doesn't replace it. */
 html[data-theme="classic"],
