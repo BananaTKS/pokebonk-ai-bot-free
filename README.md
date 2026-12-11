@@ -4,7 +4,7 @@ A free Chrome extension that plays [PokéBonk](https://pokebonk.com/) runs for y
 Start a run in the game, switch on **Auto-Play**, and the AI controls your Pokémon:
 it moves, fights, picks level-up rewards and buys chests.
 
-English and 简体中文 (using the game's official Chinese terms).
+English and 简体中文.
 
 ## Features
 
