@@ -1,6 +1,6 @@
 <p align="center"><img src="icons/icon128.png" alt="" width="96" /></p>
 
-<p align="center"><a href="https://github.com/BananaTKS/pokebonk-ai-bot-free/releases/latest"><img src="https://img.shields.io/github/v/release/BananaTKS/pokebonk-ai-bot-free?label=最新版本&color=e5484d" alt="最新版本" /></a></p>
+<p align="center"><a href="https://github.com/BananaTKS/pokebonk-ai-bot-free/releases/latest"><img src="https://img.shields.io/github/v/release/BananaTKS/pokebonk-ai-bot-free?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&amp;color=e5484d" alt="最新版本" /></a></p>
 
 <p align="center"><a href="README.md">English</a> · <b>简体中文</b></p>
 
